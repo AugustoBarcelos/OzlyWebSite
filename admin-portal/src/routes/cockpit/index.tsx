@@ -522,10 +522,16 @@ export function CockpitPage() {
                   ? 'vindo de 1 assinante pagando hoje'
                   : `vindo de ${formatNumber(paidActiveTotal)} assinantes pagando hoje`}
             </div>
-            {!loading && trialsActive !== null && trialsActive > 0 && (
+            {!loading && trialsActive !== null && (
               <div className="mt-0.5 text-xs text-navy-400">
-                + {formatNumber(trialsActive)} em trial ativo{' '}
-                <span className="text-navy-300">(ainda não paga)</span>
+                {trialsActive > 0 ? (
+                  <>
+                    + {formatNumber(trialsActive)} em trial ativo{' '}
+                    <span className="text-navy-300">(ainda não paga)</span>
+                  </>
+                ) : (
+                  'nenhum trial ativo agora'
+                )}
               </div>
             )}
           </Link>
